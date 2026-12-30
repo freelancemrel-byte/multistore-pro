@@ -1,0 +1,12 @@
+services:
+  multistore-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MULTISTORE_SECRET: ""  # khaali chhodo to server khud secure secret banayega, ya 32+ char ka apna secret daalo
+    volumes:
+      - multistore-data:/app/data
+    restart: unless-stopped
+volumes:
+  multistore-data:
